@@ -1,21 +1,45 @@
-# TipTap editor demo
+# docs.plus Extension Lab
 
-React + [TipTap](https://tiptap.dev/) v3 demo: toolbar (headings, lists, links, images, tasks), hyperlink popovers, indent, and light/dark theme. The bundled sample document is there to exercise formatting.
+Try the six open-source [docs.plus](https://docs.plus) extensions for [Tiptap 3](https://tiptap.dev/) in a live editor. Press one button to see what each one does, then copy the complete file.
 
-**Live:** [hmarzban.github.io/tiptap-editor-demo](https://hmarzban.github.io/tiptap-editor-demo/)
+**Live:** [lab.docs.plus](https://lab.docs.plus/)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/lab-dark.png" />
+  <img src="docs/lab-light.png" alt="The Extension Lab: a live editor with a hover card open on a link, and the code that makes it" />
+</picture>
+
+| Extension | Try it | What it does |
+| --- | --- | --- |
+| [Hyperlink](https://www.npmjs.com/package/@docs.plus/extension-hyperlink) | [Open](https://lab.docs.plus/hyperlink/) | Turns pasted and typed URLs into links, with popovers |
+| [HyperMultimedia](https://www.npmjs.com/package/@docs.plus/extension-hypermultimedia) | [Open](https://lab.docs.plus/hypermultimedia/) | Turns a pasted URL into an image, a video or an embed |
+| [Indent](https://www.npmjs.com/package/@docs.plus/extension-indent) | [Open](https://lab.docs.plus/indent/) | Makes Tab indent paragraphs with real spaces |
+| [Inline Code](https://www.npmjs.com/package/@docs.plus/extension-inline-code) | [Open](https://lab.docs.plus/inline-code/) | Adds no extra character when the cursor leaves the code |
+| [Mermaid](https://www.npmjs.com/package/@docs.plus/extension-mermaid) | [Open](https://lab.docs.plus/mermaid/) | Draws a live diagram under each Mermaid code block |
+| [Placeholder](https://www.npmjs.com/package/@docs.plus/extension-placeholder) | [Open](https://lab.docs.plus/placeholder/) | Shows one hint in the empty block at the cursor |
+
+Two extensions have a page for each feature:
+
+- **Hyperlink:** [hover card](https://lab.docs.plus/hyperlink/hover-card/), [page title](https://lab.docs.plus/hyperlink/page-title/), [site icons](https://lab.docs.plus/hyperlink/site-icons/) and [link rules](https://lab.docs.plus/hyperlink/link-rules/).
+- **HyperMultimedia:** [media types](https://lab.docs.plus/hypermultimedia/media-types/), [resize](https://lab.docs.plus/hypermultimedia/resize/), [custom toolbar](https://lab.docs.plus/hypermultimedia/custom-toolbar/) and [file upload](https://lab.docs.plus/hypermultimedia/file-upload/).
+
+The Lab shows the same files that it runs. They are in [`src/lab/examples`](src/lab/examples).
+
+The text and the code of each page show without JavaScript. Each page also has a Markdown copy for AI agents. Add `index.md` to the address of a page to read it. The [list of all pages](https://lab.docs.plus/index.md) is also in Markdown.
+
+## Collaboration demo
+
+The second page, [lab.docs.plus/collab](https://lab.docs.plus/collab/), is a React editor with a toolbar, tasks, images, themes and shared editing.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/app-screenshot-dark.png" />
-  <img src="docs/app-screenshot-light.png" alt="TipTap demo with its formatting toolbar and sample document" />
+  <img src="docs/app-screenshot-light.png" alt="The collaboration demo with its formatting toolbar and sample document" />
 </picture>
 
-## Try it in one minute
+1. Open it in two tabs in the same browser profile.
+2. Type in one tab and watch the change appear in the other. Keep both tabs open, because the room has no durable storage.
 
-1. Open the [live demo](https://hmarzban.github.io/tiptap-editor-demo/) in two tabs in the same browser profile.
-2. Type in one tab and watch the change appear in the other. Keep both tabs open; the room has no durable document storage.
-3. Select text to add or edit a link, try a task list, then switch the light/dark theme.
-
-The hosted demo syncs same-origin tabs through BroadcastChannel. Different devices need your own signaling or Hocuspocus server; opening the public URL on two devices alone is not enough. For the same local demo, set `VITE_COLLAB=true` in `.env.local` before starting Vite.
+The hosted page syncs tabs of one browser through BroadcastChannel. Different devices need your own signaling or Hocuspocus server. For the same demo on your machine, set `VITE_COLLAB=true` in `.env.local` before you start Vite.
 
 ## Quick start
 
@@ -35,11 +59,11 @@ bun run build
 bun run preview
 ```
 
-For this repo’s GitHub Pages base path, use **http://localhost:4173/tiptap-editor-demo/** after `bun run preview`.
+Asset paths are relative, so one build works on `lab.docs.plus` and under the `github.io` project path.
 
 ## Stack
 
-Bun, React 19, Vite 8, Tailwind CSS 4, TipTap 3 / ProseMirror. Quality checks: ESLint, TypeScript (`tsc -b`), Vitest, GitHub Actions. Optional realtime editing uses Yjs, **`y-webrtc`** (WebRTC + optional signaling WebSocket), or **`@hocuspocus/provider`** when you set a doc-sync WebSocket URL; see below.
+The Lab is plain TypeScript and Tiptap 3, built with Bun and Vite 8. The collaboration demo adds React 19 and Tailwind CSS 4. Quality checks: ESLint, TypeScript (`tsc -b`), Vitest, GitHub Actions. Optional realtime editing uses Yjs, **`y-webrtc`** (WebRTC + optional signaling WebSocket), or **`@hocuspocus/provider`** when you set a doc-sync WebSocket URL; see below.
 
 ## Optional collaboration
 
@@ -62,7 +86,7 @@ There is **no TURN relay** in this demo; strict NATs may still fail to peer even
 
 The editor extension list is composed in `createEditorExtensions.ts`; UI controls work through TipTap commands while ProseMirror owns document changes. Yjs handles shared state when collaboration is enabled. Provider setup is isolated from the toolbar so the same editor can use WebRTC or a Hocuspocus-compatible WebSocket service.
 
-This repository preserves a tested integration of the dependency versions in `bun.lock`, including its existing docs.plus extensions. It is a focused playground, not a compatibility matrix for every extension release. It has no document database, accounts, authorization layer, or TURN service. Theme preferences can persist locally; document edits do not have a persistence adapter. After every peer closes, a fresh room starts with the sample content.
+The docs.plus extensions come from npm, so the Lab tests the packages that users install. This is a playground, not a compatibility matrix for every extension release. It has no document database, accounts, authorization layer, or TURN service. Theme preferences can persist locally; document edits do not have a persistence adapter. After every peer closes, a fresh room starts with the sample content.
 
 ## Scripts
 
@@ -83,7 +107,12 @@ On push and on pull requests to `main` or `master`, CI runs `bun install --froze
 
 ## Where things live
 
-- **Editor chrome and extensions:** `src/components/Editor/` (extensions are composed in `createEditorExtensions.ts`).
+- **Lab:** `index.html` is the template, and `src/lab/` holds the rest.
+  - `labs.ts` lists the extensions, their features and all page text.
+  - `examples/` holds the code that runs and shows. `runs.ts` holds the action of each button.
+  - `page.ts` makes the HTML and the Markdown of a page. The browser uses the same functions after a click.
+  - `pages-plugin.ts` is the Vite plugin that writes every page, its Markdown copy and the sitemap at build time.
+- **Collaboration demo:** `collab/index.html` and `src/components/Editor/` (extensions are composed in `createEditorExtensions.ts`).
 - **Defaults and sample HTML:** `src/config/`, `src/content/`.
 - **ProseMirror root class and attributes:** `editorSurface.ts` and `.tiptap` in `src/index.css`.
 - **Collaboration config:** `src/config/collaboration.ts`; shared provider typing in `src/lib/collabProvider.ts`. Only variables prefixed with **`VITE_`** are exposed to the browser.
