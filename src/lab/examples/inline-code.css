@@ -1,0 +1,7 @@
+/* The package ships no CSS, so the look is yours. */
+.ProseMirror :not(pre) > code {
+  background: light-dark(#eef1f6, #1e293b);
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+  font-size: 0.9em;
+}

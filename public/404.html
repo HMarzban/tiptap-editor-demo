@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Page not found | docs.plus Extension Lab</title>
+    <script>
+      // Opens the extension that the address names, else Hyperlink. A project page lives in a subfolder.
+      const parts = location.pathname.split("/").filter(Boolean);
+      const at = parts.findIndex((part) =>
+        /^(hyperlink|hypermultimedia|indent|inline-code|mermaid|placeholder)$/.test(part),
+      );
+      const folder = at < 0 ? parts.slice(0, location.hostname.endsWith("github.io") ? 1 : 0) : parts.slice(0, at);
+      location.replace(`/${[...folder, at < 0 ? "hyperlink" : parts[at], ""].join("/")}`);
+    </script>
+  </head>
+  <body>
+    <p>This page does not exist. <a href="https://lab.docs.plus/hyperlink/">Open the Extension Lab</a>.</p>
+  </body>
+</html>

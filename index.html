@@ -2,18 +2,75 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/editor.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="TipTap editor demo — React, Vite, rich text, hyperlinks, light/dark theme."
-    />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <title>TipTap editor demo</title>
+    <!--lab:head-->
+    <link rel="icon" type="image/svg+xml" href="/docs-plus.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lab.docs.plus/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Before the first paint, so a stored theme never flashes. The collaboration demo uses the same key. -->
+    <script>
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="lab">
+      <header class="top">
+        <h1>
+          <img src="/docs-plus.svg" alt="docs.plus" width="16" height="22" />
+          Extension Lab
+        </h1>
+        <nav aria-label="Site">
+          <a href="lab:root/collab/">Collab demo</a>
+          <a href="https://github.com/docs-plus/docs.plus">GitHub</a>
+          <button type="button" id="theme" title="Change the theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path class="moon" d="M20.99 12.49A9 9 0 1 1 11.51 3.01a7 7 0 0 0 9.48 9.48z" />
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </g>
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <nav class="tabs" id="names" aria-label="Extensions"><!--lab:extensions--></nav>
+      <!--lab:features-->
+      <main>
+        <p class="about" id="about"><!--lab:about--></p>
+        <div class="bench">
+          <section class="sheet" aria-label="Live editor">
+            <div id="editor"><div class="ProseMirror"><!--lab:start--></div></div>
+            <div class="try">
+              <button type="button" class="go" id="go" disabled><!--lab:action--></button>
+              <p class="note" id="note" role="status"><!--lab:note--></p>
+              <button type="button" class="quiet" id="reset">Reset</button>
+            </div>
+          </section>
+          <section class="result" aria-label="Code and output">
+            <div class="install">
+              <code id="install"><!--lab:install--></code>
+              <button type="button" class="quiet" id="copy-install" aria-label="Copy the install command">Copy</button>
+            </div>
+            <div class="panel">
+              <div class="bar">
+                <div id="views" role="group" aria-label="View"></div>
+                <button type="button" id="copy">Copy file</button>
+              </div>
+              <pre id="out" role="region" tabindex="0" aria-label="Code"><!--lab:code--></pre>
+            </div>
+          </section>
+        </div>
+        <dl class="when" id="advice"><!--lab:advice--></dl>
+      </main>
+      <footer id="links"><!--lab:links--></footer>
+      <p class="sr" id="status" role="status"></p>
+      <noscript>The live editor needs JavaScript. The code above is complete without it.</noscript>
+    </div>
+    <script type="module" src="/src/lab/main.ts"></script>
   </body>
 </html>

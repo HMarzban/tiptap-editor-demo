@@ -1,0 +1,8 @@
+/* Without this rule, no hint shows. */
+.ProseMirror [data-placeholder]::before {
+  content: attr(data-placeholder);
+  color: light-dark(#64748b, #94a3b8);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

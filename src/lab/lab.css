@@ -1,0 +1,579 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0b1220);
+  --well: light-dark(#f3f5f9, #0f172a);
+  --line: light-dark(#dce3ed, #2d3f57);
+  --ink: light-dark(#0f172a, #e5e7eb);
+  --soft: color-mix(in oklab, var(--ink) 70%, transparent);
+  --blue: light-dark(#1a73e8, #6ea8ff);
+  --sans: "Inter Variable", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* The hover card must fit in the editor box. */
+  --hl-hovercard-width: 20rem;
+}
+/* Rules, not an inline style: the build rewrites light-dark() and reads color-scheme only here. */
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/24px var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.lab {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+.top,
+.top nav,
+.try,
+.install,
+footer {
+  display: flex;
+  align-items: center;
+}
+.top {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.top nav a {
+  white-space: nowrap;
+}
+.top h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.top nav,
+footer {
+  gap: 20px;
+}
+.top nav a,
+footer a,
+.quiet {
+  color: var(--soft);
+  text-decoration: none;
+}
+:is(.top nav a, footer a, .quiet):hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.quiet {
+  min-height: 32px;
+  font-size: 13px;
+}
+#theme {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -7px -4px -8px;
+  border-radius: 8px;
+  color: var(--soft);
+}
+#theme:hover {
+  color: var(--ink);
+  background: var(--well);
+}
+#theme svg {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The icon shows the theme that a press gives. */
+#theme .moon {
+  stroke: light-dark(currentColor, transparent);
+}
+#theme .sun {
+  stroke: light-dark(transparent, currentColor);
+}
+@media (scripting: none) {
+  #theme {
+    display: none;
+  }
+}
+
+.tabs a {
+  display: inline-grid;
+  align-content: center;
+  min-height: 34px;
+  color: var(--soft);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+/* Holds the bold width, so the row does not move when the choice changes. */
+:is(.tabs a, #features a, #views button)::after {
+  content: attr(data-name) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+.tabs a:hover {
+  color: var(--ink);
+}
+.tabs [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--blue);
+}
+#names,
+#features {
+  display: flex;
+  flex-wrap: wrap;
+}
+#names {
+  gap: 2px 22px;
+  margin-top: 16px;
+}
+/* The selected feature and its added code lines share one tint. */
+#features {
+  gap: 4px;
+  margin-top: 14px;
+}
+#features[hidden] {
+  display: none;
+}
+#features a {
+  display: inline-grid;
+  align-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+}
+#features a:hover {
+  color: var(--ink);
+  background: var(--well);
+}
+#features [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in oklab, var(--blue) 12%, transparent);
+}
+#features a:focus-visible {
+  outline-offset: 1px;
+  border-radius: 8px;
+}
+.about {
+  min-height: 24px;
+  margin: 10px 0 16px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.bench {
+  display: grid;
+  gap: 28px;
+}
+.bench > * {
+  min-width: 0;
+}
+/* One height for all pages, so nothing jumps. The document scrolls inside. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  height: 540px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 28px 18px;
+}
+.sheet:has(.ProseMirror:focus) {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+}
+#editor {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#editor > div {
+  min-height: 100%;
+  display: grid;
+}
+#editor .ProseMirror {
+  min-width: 0;
+  outline: 0;
+  font-size: 19px;
+  line-height: 30px;
+  overflow-wrap: anywhere;
+}
+#editor .ProseMirror > * {
+  margin: 0 0 10px;
+}
+#editor .ProseMirror h2 {
+  margin-bottom: 4px;
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 600;
+}
+#editor img {
+  max-width: 100%;
+}
+#editor ul {
+  padding-left: 24px;
+}
+#editor li p {
+  margin: 0;
+}
+#editor .ProseMirror a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+#editor pre {
+  margin: 0;
+  font: 14px/22px var(--mono);
+  padding: 14px 16px;
+  white-space: pre-wrap;
+}
+#editor .ProseMirror > pre {
+  background: var(--well);
+  border-radius: 10px;
+}
+#editor code {
+  font-family: var(--mono);
+}
+.try {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  min-height: 40px;
+  margin-top: 12px;
+}
+.note {
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 20px;
+}
+.go {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: light-dark(#ffffff, #0b1220);
+  font-weight: 600;
+}
+.go:hover {
+  background: color-mix(in oklab, var(--blue), var(--ink) 12%);
+}
+.go:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.install {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 16px;
+  border-radius: 10px;
+  background: var(--well);
+}
+.install code,
+.when code {
+  font: 13px/20px var(--mono);
+  overflow-wrap: anywhere;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 440px;
+  margin-top: 14px;
+  border-radius: 14px;
+  background: var(--well);
+  overflow: hidden;
+}
+.panel:has(#out:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+#views {
+  display: flex;
+  gap: 18px;
+}
+.bar button {
+  min-height: 32px;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 20px;
+}
+.bar button:hover {
+  color: var(--ink);
+}
+#views button {
+  display: inline-grid;
+  align-content: center;
+}
+#views [aria-pressed="true"],
+#copy {
+  color: var(--ink);
+  font-weight: 600;
+}
+#copy {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#copy:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#out {
+  position: relative;
+  flex: 1;
+  height: 0;
+  margin: 0;
+  padding: 10px 0;
+  overflow: auto;
+  outline: 0;
+  font: 13px/21px var(--mono);
+}
+/* A wrapped line continues 2 characters deeper than its own start. --in is its indent. */
+#out .line {
+  display: block;
+  padding: 0 16px 0 calc(16px + (var(--in) + 2) * 1ch);
+  text-indent: calc((var(--in) + 2) * -1ch);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#out .changed {
+  background: color-mix(in oklab, var(--blue) 12%, transparent);
+  box-shadow: inset 2px 0 var(--blue);
+}
+#out .fold {
+  display: block;
+  width: 100%;
+  min-height: 26px;
+  padding: 0 16px;
+  color: var(--soft);
+  font: 13px/20px var(--sans);
+  text-align: left;
+  user-select: none;
+}
+#out .fold:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#out .fold:focus-visible {
+  outline-offset: -2px;
+}
+#out .key {
+  color: var(--soft);
+}
+#out .str {
+  color: light-dark(#0b6b4f, #6ee7b7);
+}
+#out .com {
+  color: var(--soft);
+}
+#out .kw {
+  color: light-dark(#1557b0, #8fbcff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #features a {
+    transition:
+      color 120ms,
+      background-color 120ms;
+  }
+  #out.fresh .changed {
+    animation: mark 240ms ease-out;
+  }
+  @keyframes mark {
+    from {
+      background-color: color-mix(in oklab, var(--blue) 32%, transparent);
+    }
+  }
+}
+/* Windows high contrast removes backgrounds and shadows, so these states need lines. */
+@media (forced-colors: active) {
+  .tabs a:not([aria-current]) {
+    border-color: Canvas;
+  }
+  #features [aria-current],
+  #views [aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .go {
+    border: 1px solid;
+  }
+  #out .changed {
+    border-left: 2px solid Highlight;
+  }
+}
+
+.when {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+.when dt {
+  font-weight: 600;
+}
+.when dd {
+  margin: 0;
+  color: var(--soft);
+}
+footer {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+@media (min-width: 1040px) {
+  .lab {
+    max-width: 1200px;
+    padding: 20px 32px 40px;
+  }
+  .bench {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sheet,
+  .result {
+    height: clamp(496px, 100svh - 276px, 560px);
+  }
+  .result {
+    display: flex;
+    flex-direction: column;
+  }
+  .panel {
+    flex: 1;
+    height: 0;
+  }
+}
+@media (max-width: 520px) {
+  .lab {
+    padding: 14px 16px 32px;
+  }
+  #names {
+    column-gap: 16px;
+    margin-top: 8px;
+  }
+  #features {
+    gap: 2px 0;
+    margin-top: 10px;
+  }
+  #features a {
+    padding: 0 10px;
+  }
+  .about {
+    min-height: 44px;
+    margin: 8px 0 12px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .bench {
+    gap: 16px;
+  }
+  .sheet {
+    height: 448px;
+    padding: 16px 16px 12px;
+  }
+  #editor .ProseMirror,
+  #editor .ProseMirror h2 {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .try {
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    margin-top: 8px;
+  }
+  .note {
+    grid-area: 2 / 1 / auto / -1;
+    min-height: 40px;
+  }
+  .go {
+    justify-self: start;
+    min-height: 40px;
+  }
+  .panel {
+    height: 530px;
+    margin-top: 10px;
+  }
+  #views {
+    gap: 14px;
+  }
+  .when {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .when dd {
+    margin-bottom: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .top nav {
+    gap: 12px;
+  }
+  #views {
+    gap: 10px;
+  }
+}
