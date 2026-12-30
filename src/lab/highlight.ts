@@ -69,6 +69,8 @@ export function folded(
 ) {
   const end = helper ? lines.findIndex((text) => text.startsWith(helper.from)) : lines.length;
   const keep = marks.slice(0, end);
+  // The first line names the other package that the file needs.
+  keep[0] = true;
   // Also keep the line that each added block belongs to, such as `Hyperlink.configure({`.
   marks.slice(0, end).forEach((mark, i) => {
     if (!mark || marks[i - 1]) return;
@@ -86,7 +88,7 @@ export function folded(
     const long = part.filter((text) => text.trim()).length > 3;
     html +=
       !keep[i] && long
-        ? fold(`${part.length} unchanged lines`, part, marks.slice(i, next))
+        ? fold(`${part.length} lines from Basics`, part, marks.slice(i, next))
         : plain(part, marks.slice(i, next));
     i = next;
   }

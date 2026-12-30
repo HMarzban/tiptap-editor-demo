@@ -1,4 +1,5 @@
-// Also install @tiptap/starter-kit. Call createEditor with an empty element.
+// For Tiptap 3.33.1+. Also run: npm install @tiptap/starter-kit
+// Then call createEditor with an empty element.
 import { Editor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import { Mermaid } from '@docs.plus/extension-mermaid'

@@ -1,8 +1,8 @@
 :root {
   color-scheme: light dark;
   --paper: light-dark(#ffffff, #0b1220);
-  --well: light-dark(#f3f5f9, #0f172a);
-  --line: light-dark(#dce3ed, #2d3f57);
+  --well: light-dark(#f3f5f9, #141f33);
+  --line: light-dark(#d5dde8, #2d3f57);
   --ink: light-dark(#0f172a, #e5e7eb);
   --soft: color-mix(in oklab, var(--ink) 70%, transparent);
   --blue: light-dark(#1a73e8, #6ea8ff);
@@ -83,7 +83,7 @@ footer {
 .top nav a {
   white-space: nowrap;
 }
-.top h1 {
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -137,11 +137,6 @@ footer a,
 #theme .sun {
   stroke: light-dark(transparent, currentColor);
 }
-@media (scripting: none) {
-  #theme {
-    display: none;
-  }
-}
 
 .tabs a {
   display: inline-grid;
@@ -175,11 +170,12 @@ footer a,
 #names {
   gap: 2px 22px;
   margin-top: 16px;
+  box-shadow: inset 0 -1px var(--line);
 }
-/* The selected feature and its added code lines share one tint. */
+/* The selected feature and its added code lines share one tint. The text lines up with the names. */
 #features {
   gap: 4px;
-  margin-top: 14px;
+  margin: 12px 0 0 -12px;
 }
 #features[hidden] {
   display: none;
@@ -204,15 +200,26 @@ footer a,
   font-weight: 600;
   background: color-mix(in oklab, var(--blue) 12%, transparent);
 }
+#features a:active {
+  background: color-mix(in oklab, var(--blue) 20%, transparent);
+}
 #features a:focus-visible {
   outline-offset: 1px;
   border-radius: 8px;
 }
 .about {
   min-height: 24px;
-  margin: 10px 0 16px;
+  margin: 14px 0 16px;
   color: var(--soft);
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+.about :is(h1, p) {
+  display: inline;
+  font: inherit;
+}
+.about h1 {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .bench {
@@ -229,7 +236,6 @@ footer a,
   height: 540px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 26px 28px 18px;
 }
 .sheet:has(.ProseMirror:focus) {
   outline: 2px solid var(--blue);
@@ -239,14 +245,21 @@ footer a,
   flex: 1;
   min-width: 0;
   min-height: 0;
-  margin: 0 -8px;
-  padding: 0 8px;
+  padding: 22px 28px;
   overflow-y: auto;
-  overscroll-behavior: contain;
 }
 #editor > div {
   min-height: 100%;
   display: grid;
+}
+/* The start text, before the editor loads. */
+#editor > .ProseMirror {
+  min-height: 0;
+  display: block;
+}
+/* The link preview must fit a 360 px phone. */
+.floating-popover {
+  max-width: calc(100vw - 16px);
 }
 #editor .ProseMirror {
   min-width: 0;
@@ -259,9 +272,9 @@ footer a,
   margin: 0 0 10px;
 }
 #editor .ProseMirror h2 {
-  margin-bottom: 4px;
-  font-size: 19px;
-  line-height: 30px;
+  margin-bottom: 6px;
+  font-size: 24px;
+  line-height: 32px;
   font-weight: 600;
 }
 #editor img {
@@ -294,8 +307,13 @@ footer a,
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 16px;
-  min-height: 40px;
-  margin-top: 12px;
+  min-height: 52px;
+  padding: 0 16px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.try .quiet {
+  min-width: 44px;
+  text-align: right;
 }
 .note {
   color: var(--soft);
@@ -313,17 +331,31 @@ footer a,
 .go:hover {
   background: color-mix(in oklab, var(--blue), var(--ink) 12%);
 }
+.go:active:not(:disabled) {
+  background: color-mix(in oklab, var(--blue), var(--ink) 26%);
+  transform: translateY(1px);
+}
+/* The delay hides a fast load, so the button does not flash on each page change. */
 .go:disabled {
   opacity: 0.6;
   cursor: progress;
+  transition: opacity 0s 150ms;
 }
 
+.result {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--well);
+  overflow: hidden;
+}
 .install {
   justify-content: space-between;
   gap: 16px;
+  min-height: 52px;
   padding: 4px 16px;
-  border-radius: 10px;
-  background: var(--well);
+  border-bottom: 1px solid var(--line);
 }
 .install code,
 .when code {
@@ -334,14 +366,10 @@ footer a,
   display: flex;
   flex-direction: column;
   height: 440px;
-  margin-top: 14px;
-  border-radius: 14px;
-  background: var(--well);
-  overflow: hidden;
 }
 .panel:has(#out:focus-visible) {
   outline: 2px solid var(--blue);
-  outline-offset: 3px;
+  outline-offset: -2px;
 }
 .bar {
   display: flex;
@@ -354,7 +382,8 @@ footer a,
 }
 #views {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 0 18px;
 }
 .bar button {
   min-height: 32px;
@@ -368,9 +397,17 @@ footer a,
 #views button {
   display: inline-grid;
   align-content: center;
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding-top: 2px;
+  border-bottom: 2px solid transparent;
+}
+#views [aria-pressed="true"] {
+  border-color: var(--blue);
 }
 #views [aria-pressed="true"],
-#copy {
+#copy,
+#copy-install {
   color: var(--ink);
   font-weight: 600;
 }
@@ -414,6 +451,15 @@ footer a,
   text-align: left;
   user-select: none;
 }
+#out .fold::before {
+  content: "\25B8" / "";
+  display: inline-block;
+  width: 2ch;
+  font-family: var(--mono);
+}
+#out .fold[aria-expanded="true"]::before {
+  content: "\25BE" / "";
+}
 #out .fold:hover {
   color: var(--ink);
   text-decoration: underline;
@@ -451,11 +497,11 @@ footer a,
 }
 /* Windows high contrast removes backgrounds and shadows, so these states need lines. */
 @media (forced-colors: active) {
-  .tabs a:not([aria-current]) {
+  .tabs a:not([aria-current]),
+  #views [aria-pressed="false"] {
     border-color: Canvas;
   }
-  #features [aria-current],
-  #views [aria-pressed="true"] {
+  #features [aria-current] {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -497,15 +543,16 @@ footer {
   }
   .sheet,
   .result {
-    height: clamp(496px, 100svh - 276px, 560px);
-  }
-  .result {
-    display: flex;
-    flex-direction: column;
+    height: clamp(496px, 100svh - 284px, 520px);
   }
   .panel {
     flex: 1;
     height: 0;
+  }
+  .when {
+    grid-template: auto auto / repeat(3, 1fr);
+    grid-auto-flow: column;
+    gap: 2px 28px;
   }
 }
 @media (max-width: 520px) {
@@ -515,17 +562,18 @@ footer {
   #names {
     column-gap: 16px;
     margin-top: 8px;
+    box-shadow: none;
   }
   #features {
     gap: 2px 0;
-    margin-top: 10px;
+    margin: 10px 0 0 -10px;
   }
   #features a {
     padding: 0 10px;
   }
   .about {
     min-height: 44px;
-    margin: 8px 0 12px;
+    margin: 10px 0 12px;
     font-size: 14px;
     line-height: 22px;
   }
@@ -534,17 +582,22 @@ footer {
   }
   .sheet {
     height: 448px;
-    padding: 16px 16px 12px;
   }
-  #editor .ProseMirror,
-  #editor .ProseMirror h2 {
+  #editor {
+    padding: 14px 16px;
+  }
+  #editor .ProseMirror {
     font-size: 17px;
     line-height: 26px;
+  }
+  #editor .ProseMirror h2 {
+    font-size: 21px;
+    line-height: 28px;
   }
   .try {
     grid-template-columns: 1fr auto;
     gap: 4px 16px;
-    margin-top: 8px;
+    padding: 10px 16px 0;
   }
   .note {
     grid-area: 2 / 1 / auto / -1;
@@ -556,10 +609,9 @@ footer {
   }
   .panel {
     height: 530px;
-    margin-top: 10px;
   }
   #views {
-    gap: 14px;
+    gap: 0 14px;
   }
   .when {
     grid-template-columns: 1fr;
@@ -574,6 +626,36 @@ footer {
     gap: 12px;
   }
   #views {
-    gap: 10px;
+    gap: 0 10px;
+  }
+}
+@media (pointer: coarse) {
+  :is(.top nav, footer) a {
+    padding-block: 8px;
+    margin-block: -8px;
+  }
+  footer {
+    row-gap: 16px;
+  }
+  .quiet,
+  .bar button {
+    min-height: 44px;
+  }
+}
+/* Last, so it wins over the rules above. */
+@media (scripting: none) {
+  #theme,
+  .try,
+  .bar,
+  #copy-install {
+    display: none;
+  }
+  .sheet noscript {
+    display: block;
+    padding: 16px 28px 15px;
+    border-bottom: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 13px;
+    line-height: 20px;
   }
 }

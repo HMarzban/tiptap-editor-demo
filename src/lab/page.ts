@@ -10,6 +10,10 @@ const REPO = "https://github.com/docs-plus/docs.plus";
 const packageOf = (lab: Lab) => `@docs.plus/extension-${lab.id}`;
 export const installOf = (lab: Lab) => `npm install ${packageOf(lab)}`;
 const source = (lab: Lab) => `${REPO}/tree/main/extensions/extension-${lab.id}`;
+const docsOf = ({ lab, feature }: Page) =>
+  feature.docs
+    ? `${REPO}/blob/main/extensions/extension-${lab.id}/${feature.docs}`
+    : `${source(lab)}#readme`;
 
 /** Writes `code` parts for HTML. */
 const inline = (text: string) => escape(text).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -68,7 +72,7 @@ const TWIN = "./index.md";
 export const linksOf = (page: Page) =>
   [
     ["npm", `https://www.npmjs.com/package/${packageOf(page.lab)}`],
-    ["Docs", `${source(page.lab)}#readme`],
+    ["Docs", docsOf(page)],
     ["Source", `${source(page.lab)}/src`],
     // The StackBlitz project holds only the Quickstart.
     ...(page.feature.slug
@@ -79,7 +83,8 @@ export const linksOf = (page: Page) =>
             `https://stackblitz.com/github/docs-plus/docs.plus/tree/main/extensions/extension-${page.lab.id}/examples/vanilla?file=main.ts`,
           ],
         ]),
-    ["Markdown", TWIN],
+    ["MIT license", `${REPO}/blob/main/LICENSE`],
+    ["Page as Markdown", TWIN],
   ]
     .map(([name, href]) => `<a href="${href}">${name}</a>`)
     .join("\n");
@@ -119,6 +124,7 @@ export function fill(template: string, page: Page, root: string, read: Read) {
     root,
     extensions: extensionRow(page, root),
     features: `<nav id="features" aria-label="${page.lab.name} features"${features ? "" : " hidden"}>${features}</nav>`,
+    title: escape(`${page.feature.title}.`),
     about: escape(page.feature.about),
     start: startText(code.join("\n")),
     action: escape(page.feature.action),
@@ -142,7 +148,7 @@ export function markdown(page: Page, read: Read) {
   const parts = [
     `# ${feature.title}`,
     feature.about,
-    `Package: \`${packageOf(lab)}\` for Tiptap 3. MIT, TypeScript. It needs no React or Vue.`,
+    `Package: \`${packageOf(lab)}\` for Tiptap 3.33.1 or later. MIT, TypeScript. It needs no React or Vue.`,
     `Live editor: ${SITE}${page.path}`,
     `- **Use it when:** ${lab.use}\n- **Skip it when:** ${lab.skip}\n- **Common mistake:** ${lab.mistake}`,
     "## Install",
@@ -163,7 +169,7 @@ export function markdown(page: Page, read: Read) {
     );
   parts.push(
     "## Links",
-    `- [All options and limits](${source(lab)}#readme)\n- [npm](https://www.npmjs.com/package/${packageOf(lab)})\n- [All six extensions](${SITE}index.md)`,
+    `${feature.docs ? `- [Docs for ${feature.name}](${docsOf(page)})\n` : ""}- [All options and limits](${source(lab)}#readme)\n- [npm](https://www.npmjs.com/package/${packageOf(lab)})\n- [All six extensions](${SITE}index.md)`,
   );
   return `${parts.join("\n\n")}\n`;
 }

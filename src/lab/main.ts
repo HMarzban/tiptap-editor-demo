@@ -68,6 +68,12 @@ const show = () => {
   out.setAttribute("aria-label", where ? `${view}. ${what}: ${where}.` : view);
 };
 
+/** Scrolls the panel, never the page, to the first changed line of an output. */
+const toChange = () => {
+  const line = view === "Code" ? null : $("out").querySelector<HTMLElement>(".changed");
+  $("out").scrollTop = line ? Math.max(0, line.offsetTop - 60) : 0;
+};
+
 const setView = (next: View) => {
   view = next;
   const all: View[] = ["Code", ...(page.lab.css ? ["CSS" as const] : []), "JSON", "HTML", "Markdown"];
@@ -89,8 +95,7 @@ const setView = (next: View) => {
     button.setAttribute("aria-pressed", String(button.dataset.name === view));
   $("copy").textContent = copyLabel();
   show();
-  const line = view === "Code" ? null : $("out").querySelector<HTMLElement>(".changed");
-  $("out").scrollTop = line ? Math.max(0, line.offsetTop - 60) : 0;
+  toChange();
 };
 
 const copyLabel = () => (view === "Code" || view === "CSS" ? "Copy file" : "Copy");
@@ -118,6 +123,7 @@ const showPage = (last: typeof page) => {
   markRows(last);
   document.title = pageTitle(page);
   document.querySelector<HTMLLinkElement>("link[rel=canonical]")!.href = SITE + page.path;
+  $("title").textContent = `${feature.title}.`;
   $("about").textContent = touch?.about ?? feature.about;
   $("go").textContent = touch?.action ?? feature.action;
   $("install").textContent = installOf(lab);
@@ -152,7 +158,7 @@ async function createEditor(note: string) {
   editor.view.dispatch(editor.state.tr);
   editor.setOptions({
     editorProps: {
-      attributes: { "aria-label": `${page.lab.name} editor` },
+      attributes: { "aria-label": `${page.lab.name} editor`, "aria-describedby": "about" },
       // The button must never scroll the page. Typing scrolls as usual.
       handleScrollToSelection: () => busy,
     },
@@ -225,8 +231,13 @@ $("go").onclick = async () => {
       // Its own undo step, so one undo brings the visitor's own text back.
       editor.view.dispatch(closeHistory(editor.state.tr));
       editor.commands.setContent(start.toJSON());
+      // Show the start text for a moment. Without it, a second press looks like nothing happened.
+      say("");
+      await new Promise((done) => setTimeout(done, 250));
+      if (turn !== opening) return;
     }
     say(await RUNS[page.file](editor, say));
+    if (turn === opening && view !== "Code" && view !== "CSS") toChange();
   } catch (error) {
     // The visitor left during the action, so its editor is gone.
     if (turn !== opening) return;

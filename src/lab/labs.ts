@@ -6,6 +6,8 @@ export type Feature = {
   /** Page title. Says what a developer searches for. */
   title: string;
   about: string;
+  /** Page or section of the package docs. Without it, Docs opens the README. */
+  docs?: string;
   action: string;
   /** Shown beside the button before the first press: where the data comes from. */
   note?: string;
@@ -38,7 +40,7 @@ export const LABS: [Lab, ...Lab[]] = [
   {
     id: "hyperlink",
     name: "Hyperlink",
-    use: "You want link popovers, hover cards, page titles or site icons.",
+    use: "You want link popovers, hover cards, page titles, site icons or link rules.",
     skip: "You need only a plain link mark. Tiptap’s own Link is enough.",
     mistake: "Two link marks. Turn off the one in StarterKit with `link: false`.",
     features: [
@@ -47,10 +49,11 @@ export const LABS: [Lab, ...Lab[]] = [
         name: "Basics",
         title: "Hyperlink for Tiptap: links with popovers",
         about: "Paste a URL over a word to make a link. Click the link to preview, edit or copy it.",
-        action: "Paste a link",
+        action: "Paste a URL",
       },
       {
         slug: "hover-card",
+        docs: "docs/hovercard.md",
         name: "Hover card",
         title: "Hover card for Tiptap links",
         about: "Rest a mouse pointer on a link to see the title, summary and picture of its page.",
@@ -63,6 +66,7 @@ export const LABS: [Lab, ...Lab[]] = [
       },
       {
         slug: "page-title",
+        docs: "docs/paste-title.md",
         name: "Page title",
         title: "Page title for a URL pasted into Tiptap",
         about: "Paste a bare URL and it becomes the page title.",
@@ -71,14 +75,16 @@ export const LABS: [Lab, ...Lab[]] = [
       },
       {
         slug: "site-icons",
+        docs: "README.md#show-an-icon-before-each-link",
         name: "Site icons",
         title: "Site icons for Tiptap links",
         about: "Each link shows the icon of its site. Use your own icons, or fetch them.",
-        action: "Add a link",
-        note: "Icons come from DuckDuckGo and GitHub. They see the site names and your IP address.",
+        action: "Paste a URL",
+        note: "Icons: DuckDuckGo and GitHub. They see the site names and your IP.",
       },
       {
         slug: "link-rules",
+        docs: "docs/api.md#validate-vs-isalloweduri",
         name: "Link rules",
         title: "Link rules for Tiptap: allow or block URLs",
         about: "You decide which URLs may become links. The rest stays plain text.",
@@ -98,18 +104,20 @@ export const LABS: [Lab, ...Lab[]] = [
         name: "Basics",
         title: "HyperMultimedia for Tiptap: images and players",
         about: "Paste an image or YouTube URL and it becomes the image or the player.",
-        action: "Paste a video",
+        action: "Paste a YouTube URL",
       },
       {
         slug: "media-types",
+        docs: "docs/embeds.md",
         name: "Media types",
         title: "Nine media types for Tiptap",
         about:
-          "Nine types: image, video, audio, YouTube, Vimeo, Loom, SoundCloud, Spotify and X.",
+          "Image, video, audio, YouTube, Vimeo, Loom, SoundCloud, Spotify and X.",
         action: "Show the next type",
       },
       {
         slug: "resize",
+        docs: "docs/resize-and-loading.md",
         name: "Resize",
         title: "Resize and caption media in Tiptap",
         about: "Drag a corner to resize. Size, position and caption stay in the document.",
@@ -117,6 +125,7 @@ export const LABS: [Lab, ...Lab[]] = [
       },
       {
         slug: "custom-toolbar",
+        docs: "docs/media-toolbar.md",
         name: "Custom toolbar",
         title: "Custom media toolbar for Tiptap",
         about: "Add, move or remove the actions in the toolbar of each image or player.",
@@ -125,10 +134,11 @@ export const LABS: [Lab, ...Lab[]] = [
       },
       {
         slug: "file-upload",
+        docs: "docs/paste-and-import.md",
         name: "File upload",
         title: "Paste and upload images in Tiptap",
-        about: "Paste a screenshot. Your code gets the file, uploads it and inserts the image.",
-        action: "Paste a screenshot",
+        about: "Paste an image file, such as a screenshot. Your code uploads it and inserts the image.",
+        action: "Paste an image file",
         note: "Simulated: nothing is uploaded.",
       },
     ],
@@ -145,9 +155,8 @@ export const LABS: [Lab, ...Lab[]] = [
         slug: "",
         name: "Basics",
         title: "Indent for Tiptap: Tab adds real spaces",
-        about: "Tab adds two spaces to a paragraph. Shift-Tab removes them.",
+        about: "Tab adds two spaces to a paragraph. Shift-Tab removes them. Esc, then Tab, leaves the editor.",
         action: "Press Tab",
-        note: "To leave the editor, press Esc, then Tab.",
       },
     ],
   },
@@ -172,7 +181,7 @@ export const LABS: [Lab, ...Lab[]] = [
     id: "mermaid",
     name: "Mermaid",
     use: "People write diagrams as text and must see the diagram while they type.",
-    skip: "You need the exact look of mermaid.js. This package draws with Pele.",
+    skip: "You need the exact look of mermaid.js. This package draws 33 diagram types with another renderer, Pele.",
     mistake: "A code block with another language name. Only `mermaid`, in small letters, draws.",
     features: [
       {

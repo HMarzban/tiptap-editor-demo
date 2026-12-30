@@ -182,7 +182,7 @@ export const RUNS: Record<string, Run> = {
     const next = (now + 1) % MEDIA.length;
     const [name, kind, src] = MEDIA[next];
     // The kit has no paste rule for video and audio files, and it does not size a pasted image.
-    if (kind === "image") editor.commands.setImage({ src, alt: "Saturn in front of the Sun", width: 480, height: 187 });
+    if (kind === "image") editor.commands.setImage({ src, alt: "Saturn in front of the Sun", width: 496, height: 193 });
     else if (kind === "video") editor.commands.setVideo({ src, width: 640, height: 360 });
     else if (kind === "audio") editor.commands.setAudio({ src });
     else paste(editor, src);
@@ -200,11 +200,11 @@ export const RUNS: Record<string, Run> = {
     const image = editor.view.dom.querySelector("img");
     if (!image) return "There is no image in the text. Press Reset.";
     if (canHover()) {
-      hold("#editor");
+      hold("#editor img, .media-toolbar");
       image.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
     } else image.click();
     const star = await wait(() => document.querySelector("[aria-label='Set as cover']"), 3000);
-    return star ? "Toolbar open, with the star button from the code." : "Point at the image to open its toolbar.";
+    return star ? "Toolbar open, with your star button." : "Point at the image to open its toolbar.";
   },
   "hypermultimedia-file-upload": async (editor) => {
     const file = await drawRings();

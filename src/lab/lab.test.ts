@@ -58,6 +58,12 @@ describe("pages", () => {
     expect(RUNS[page.file]).toBeTypeOf("function");
     expect(markdown(page, read)).toContain(read(`${page.file}.ts`).trimEnd());
   });
+  it.each(PAGES)("$path names the lowest Tiptap version of its package", (page) => {
+    const url = new URL(`../../node_modules/@docs.plus/extension-${page.lab.id}/package.json`, import.meta.url);
+    const lowest = JSON.parse(readFileSync(url, "utf8")).peerDependencies["@tiptap/core"].replace("^", "");
+    expect(read(`${page.file}.ts`)).toContain(`// For Tiptap ${lowest}+.`);
+    expect(markdown(page, read)).toContain(`for Tiptap ${lowest} or later.`);
+  });
   it("are all known to 404.html, which cannot import the list", () => {
     const html = readFileSync(path.resolve(import.meta.dirname, "../../public/404.html"), "utf8");
     expect(html).toContain(`^(${LABS.map((lab) => lab.id).join("|")})$`);

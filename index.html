@@ -7,6 +7,12 @@
     <link rel="icon" type="image/svg+xml" href="/docs-plus.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://lab.docs.plus/og.png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta
+      property="og:image:alt"
+      content="The Extension Lab: a live editor with a hover card open on a link, and the code that makes it"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <!-- Before the first paint, so a stored theme never flashes. The collaboration demo uses the same key. -->
@@ -20,13 +26,13 @@
   <body>
     <div class="lab">
       <header class="top">
-        <h1>
+        <p class="brand">
           <img src="/docs-plus.svg" alt="docs.plus" width="16" height="22" />
           Extension Lab
-        </h1>
+        </p>
         <nav aria-label="Site">
           <a href="lab:root/collab/">Collab demo</a>
-          <a href="https://github.com/docs-plus/docs.plus">GitHub</a>
+          <a href="https://github.com/docs-plus/docs.plus/tree/main/extensions#readme">GitHub</a>
           <button type="button" id="theme" title="Change the theme">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path class="moon" d="M20.99 12.49A9 9 0 1 1 11.51 3.01a7 7 0 0 0 9.48 9.48z" />
@@ -41,15 +47,16 @@
       <nav class="tabs" id="names" aria-label="Extensions"><!--lab:extensions--></nav>
       <!--lab:features-->
       <main>
-        <p class="about" id="about"><!--lab:about--></p>
+        <div class="about"><h1 id="title"><!--lab:title--></h1> <p id="about"><!--lab:about--></p></div>
         <div class="bench">
           <section class="sheet" aria-label="Live editor">
-            <div id="editor"><div class="ProseMirror"><!--lab:start--></div></div>
+            <noscript>The live editor needs JavaScript. The code on this page is complete without it.</noscript>
             <div class="try">
               <button type="button" class="go" id="go" disabled><!--lab:action--></button>
               <p class="note" id="note" role="status"><!--lab:note--></p>
               <button type="button" class="quiet" id="reset">Reset</button>
             </div>
+            <div id="editor"><div class="ProseMirror"><!--lab:start--></div></div>
           </section>
           <section class="result" aria-label="Code and output">
             <div class="install">
@@ -69,7 +76,6 @@
       </main>
       <footer id="links"><!--lab:links--></footer>
       <p class="sr" id="status" role="status"></p>
-      <noscript>The live editor needs JavaScript. The code above is complete without it.</noscript>
     </div>
     <script type="module" src="/src/lab/main.ts"></script>
   </body>
