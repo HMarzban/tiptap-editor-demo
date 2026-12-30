@@ -183,7 +183,7 @@
 }
 
 .tiptap h2 {
-  @apply dark:text-neutral-100;
+  @apply text-3xl font-bold my-2 leading-snug text-neutral-900 dark:text-neutral-100;
   letter-spacing: -0.015em;
 }
 
@@ -239,7 +239,7 @@ ul[data-type="taskList"] {
 
 /* Code block styling */
 .tiptap pre {
-  @apply bg-neutral-50 p-4 rounded-md my-4 overflow-x-auto font-mono text-sm border border-neutral-200;
+  @apply bg-neutral-50 p-4 rounded-md my-4 overflow-x-auto font-mono text-sm border border-neutral-200 dark:bg-neutral-900 dark:border-neutral-700;
 }
 
 /* Blockquote styling */
@@ -249,7 +249,11 @@ ul[data-type="taskList"] {
 
 /* Inline code styling */
 .tiptap code {
-  @apply bg-neutral-100 px-1.5 py-0.5 rounded text-sm font-mono text-neutral-800;
+  @apply bg-neutral-100 px-1.5 py-0.5 rounded text-sm font-mono text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200;
+}
+
+.tiptap pre code {
+  @apply bg-transparent p-0 dark:bg-transparent;
 }
 
 /* Link styling */

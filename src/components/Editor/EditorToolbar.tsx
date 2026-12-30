@@ -59,7 +59,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
         >
           <Tooltip>
             <TooltipTrigger asChild>
-              <SelectTrigger className="w-[130px] h-8">
+              <SelectTrigger className="w-[148px] h-8">
                 <Heading className="h-4 w-4 mr-1" />
                 <SelectValue placeholder="Text Style" />
               </SelectTrigger>

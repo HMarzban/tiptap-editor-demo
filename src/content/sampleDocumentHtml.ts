@@ -1,32 +1,11 @@
+import m87 from "@/assets/m87-black-hole.jpg";
+
 /** Demo document shown on first load (local sample only, not fetched). */
 export const SAMPLE_DOCUMENT_HTML = `
 <div style="text-align: center; margin-bottom: 2em;">
   <h1>🌌 Understanding Black Holes</h1>
   <p style="color: #666;">A Comprehensive Guide to Cosmic Phenomena</p>
-  <p style="font-size: 14px; color: #666;">Physics Reference: PHY-COSM-2024-001</p>
 </div>
-
-<h2>ℹ️ Document Information</h2>
-<table>
-  <tr>
-    <th>Classification</th>
-    <td>Educational Resource</td>
-    <th>Field</th>
-    <td>Astrophysics</td>
-  </tr>
-  <tr>
-    <th>Version</th>
-    <td>3.2.1</td>
-    <th>Last Updated</th>
-    <td>March 15, 2024</td>
-  </tr>
-  <tr>
-    <th>Reviewed By</th>
-    <td>Dr. Sarah Chen, PhD</td>
-    <th>Institution</th>
-    <td>Institute of Cosmic Studies</td>
-  </tr>
-</table>
 
 <h2>📝 Introduction</h2>
 <p>Black holes represent one of the most fascinating phenomena in our universe. These cosmic objects are regions of spacetime where gravitational forces are so strong that nothing, not even light, can escape once it passes the event horizon.</p>
@@ -42,46 +21,25 @@ export const SAMPLE_DOCUMENT_HTML = `
 </div>
 
 <h2>🌟 Types of Black Holes</h2>
-<table>
-  <tr>
-    <th>Classification</th>
-    <th>Mass Range</th>
-    <th>Origin</th>
-    <th>Examples</th>
-  </tr>
-  <tr>
-    <td>Stellar Black Holes</td>
-    <td>3-10 M☉</td>
-    <td>Stellar collapse</td>
-    <td>Cygnus X-1</td>
-  </tr>
-  <tr>
-    <td>Intermediate Mass</td>
-    <td>100-100,000 M☉</td>
-    <td>Stellar cluster merger</td>
-    <td>HLX-1</td>
-  </tr>
-  <tr>
-    <td>Supermassive</td>
-    <td>>100,000 M☉</td>
-    <td>Galaxy centers</td>
-    <td>Sagittarius A*</td>
-  </tr>
-</table>
+<ul>
+  <li><strong>Stellar:</strong> about 3 to 100 times the mass of the Sun. Forms when a massive star collapses. Example: Cygnus X-1.</li>
+  <li><strong>Intermediate:</strong> about 100 to 100,000 times the mass of the Sun. Its origin is still an open question. Example: HLX-1.</li>
+  <li><strong>Supermassive:</strong> more than 100,000 times the mass of the Sun. Found in the centers of galaxies. Example: Sagittarius A*.</li>
+</ul>
 
 <h2>⚛️ Key Mathematical Concepts</h2>
 <pre><code class="language-typescript">interface BlackHoleProperties {
-  schwarzschildRadius: number;  // Rs = 2GM/c²
+  schwarzschildRadius: number;  // Kilometers, Rs = 2GM/c²
   mass: number;                 // Solar masses
   temperature: number;          // Hawking radiation
-  surfaceGravity: number;      // At event horizon
+  surfaceGravity: number;       // At the event horizon
 }
 
 const sagittariusA: BlackHoleProperties = {
-  schwarzschildRadius: 12000000,  // In kilometers
+  schwarzschildRadius: 1.23e7,   // Kilometers
   mass: 4.154e6,                 // Solar masses
-  temperature: 1.2e-14,          // Kelvin
-  surfaceGravity: 0.001          // m/s²
+  temperature: 1.5e-14,          // Kelvin
+  surfaceGravity: 3.7e6          // m/s²
 };</code></pre>
 
 <h2>🎯 Current Research Areas</h2>
@@ -119,8 +77,8 @@ const sagittariusA: BlackHoleProperties = {
 
 <h2>🖼️ Visual References</h2>
 <p>First-ever image of a black hole (M87*):</p>
-<img src="https://picsum.photos/800/400" alt="M87* Black Hole">
-<p style="font-size: 12px; color: #666;">Figure 1: M87* black hole captured by the Event Horizon Telescope (2019)</p>
+<img src="${m87}" width="1280" height="746" alt="A glowing orange ring around the dark shadow of the black hole M87*">
+<p style="font-size: 12px; color: #666;">Figure 1: M87* black hole captured by the Event Horizon Telescope (2019). Credit: <a href="https://www.eso.org/public/images/eso1907a/">EHT Collaboration</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 
 <h2>🌡️ Hawking Radiation</h2>
 <div style="background: #fff3f3; padding: 1em; border: 1px solid #ff0000; border-radius: 4px; margin: 1em 0;">
@@ -135,17 +93,9 @@ const sagittariusA: BlackHoleProperties = {
 
 <h2>🔗 Further Reading</h2>
 <ul>
-  <li>📚 <a href="#">General Relativity Fundamentals</a></li>
-  <li>🌌 <a href="#">Quantum Mechanics and Black Holes</a></li>
-  <li>🔭 <a href="#">Observational Techniques</a></li>
-  <li>📊 <a href="#">Data from Event Horizon Telescope</a></li>
+  <li>📚 <a href="https://en.wikipedia.org/wiki/General_relativity">General relativity (Wikipedia)</a></li>
+  <li>🌌 <a href="https://en.wikipedia.org/wiki/Hawking_radiation">Hawking radiation (Wikipedia)</a></li>
+  <li>🔭 <a href="https://www.ligo.caltech.edu/page/what-are-gw">What are gravitational waves? (LIGO)</a></li>
+  <li>📊 <a href="https://science.nasa.gov/universe/black-holes/">Black holes (NASA)</a></li>
 </ul>
-
-<hr>
-
-<div style="background: #f8f9fa; padding: 1em; margin-top: 2em; font-size: 12px; color: #666;">
-  <p>✍️ Document maintained by the Physics Education Team</p>
-  <p>Last updated: March 15, 2024 | Peer reviewed by the International Astrophysics Committee</p>
-  <p>For academic inquiries: <a href="mailto:physics@institute.edu">physics@institute.edu</a></p>
-</div>
 `;
