@@ -1,5 +1,5 @@
 import { useEditor } from "@tiptap/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import * as Y from "yjs";
 import { createEditorExtensions } from "../createEditorExtensions";
 import {
@@ -8,6 +8,7 @@ import {
 } from "@/config/editorDefaults";
 import { buildEditorRootAttributes } from "../editorSurface";
 import type { CollabSyncProvider } from "@/lib/collabProvider";
+import { seedSharedDocument } from "@/lib/seedSharedDocument";
 
 export type EditorCollaborationBinding = {
   ydoc: Y.Doc;
@@ -26,7 +27,6 @@ export function useEditorInstance({
   collaboration,
 }: UseEditorInstanceParams) {
   const [spellCheck, setSpellCheck] = useState(true);
-  const seedRef = useRef(false);
 
   const editor = useEditor({
     /** TipTap v3 defaults this off; without it, React never re-renders on edits (footer metrics stay at 0). */
@@ -38,41 +38,13 @@ export function useEditorInstance({
     },
   });
 
+  const ydoc = collaboration?.ydoc;
   useEffect(() => {
-    seedRef.current = false;
-  }, [collaboration?.ydoc, collaboration?.provider]);
-
-  useEffect(() => {
-    if (!editor || !collaboration) {
-      return;
+    // A room that a server saved already has its own text.
+    if (editor?.isEmpty && ydoc) {
+      seedSharedDocument(ydoc, editor.schema, initialContent);
     }
-
-    const awareness = collaboration.provider.awareness;
-    if (!awareness) {
-      return;
-    }
-
-    const trySeed = () => {
-      if (seedRef.current) {
-        return;
-      }
-      if (!editor.isEmpty) {
-        seedRef.current = true;
-        return;
-      }
-      if (awareness.getStates().size > 1) {
-        return;
-      }
-      editor.commands.setContent(initialContent);
-      seedRef.current = true;
-    };
-
-    awareness.on("update", trySeed);
-    trySeed();
-    return () => {
-      awareness.off("update", trySeed);
-    };
-  }, [editor, collaboration, initialContent]);
+  }, [editor, ydoc, initialContent]);
 
   useEffect(() => {
     if (!editor) {
