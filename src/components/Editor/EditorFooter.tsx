@@ -22,7 +22,7 @@ export function EditorFooter({
 
   return (
     <footer
-      className="border-t px-3 py-2 flex justify-between items-center text-sm text-muted-foreground bg-muted/30"
+      className="border-t px-3 py-2 flex flex-wrap gap-x-4 gap-y-1 justify-between items-center text-sm text-muted-foreground bg-muted/30"
       aria-label="Editor status"
     >
       <div className="flex items-center gap-4">
