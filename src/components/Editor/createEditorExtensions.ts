@@ -13,6 +13,7 @@ import Color from "@tiptap/extension-color";
 import {
   Hyperlink,
   createHyperlinkPopover,
+  editHyperlinkPopover,
   previewHyperlinkPopover,
 } from "@docs.plus/extension-hyperlink";
 import { Indent } from "@docs.plus/extension-indent";
@@ -74,6 +75,7 @@ export function createEditorExtensions({
     Hyperlink.configure({
       popovers: {
         previewHyperlink: previewHyperlinkPopover,
+        editHyperlink: editHyperlinkPopover,
         createHyperlink: createHyperlinkPopover,
       },
       HTMLAttributes: {
@@ -87,7 +89,12 @@ export function createEditorExtensions({
     Indent.configure({
       indentChars: "\t",
       enabled: true,
-      allowedNodeTypes: ["heading", "paragraph", "codeBlock", "code"],
+      allowedIndentContexts: [
+        { textblock: "paragraph", parent: "doc" },
+        { textblock: "paragraph", parent: "blockquote" },
+        { textblock: "heading", parent: "doc" },
+        { textblock: "codeBlock", parent: "doc" },
+      ],
     }),
   ];
 }

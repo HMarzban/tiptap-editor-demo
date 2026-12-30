@@ -117,7 +117,7 @@ export function useToolbarItems(editor: Editor | null): ToolbarItem[] {
       icon: Link2,
       title: "Hyperlink",
       action: () => {
-        editor.chain().focus().setHyperlink().run();
+        editor.chain().focus().openCreateHyperlinkPopover().run();
         return true;
       },
       isActive: editor.isActive("hyperlink"),
